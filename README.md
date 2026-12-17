@@ -1,5 +1,6 @@
 <p align="center"><img src="assets/SpokenFlow.png" width="88" alt="SpokenFlow 双语对话气泡"></p>
 <h1 align="center">SpokenFlow</h1>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-146B52" alt="MIT License"></a></p>
 <p align="center">在当前应用里输入或划词，直接在浮窗中查看双向译文。</p>
 <p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="docs/COMPATIBILITY.md">兼容性</a> · <a href="PRIVACY.md">隐私</a> · <a href="SUPPORT.md">问题反馈</a></p>
 
@@ -7,10 +8,10 @@
 
 | 平台 | 安装包 | 版本与校验 |
 | --- | --- | --- |
-| **macOS 13+** · Apple Silicon（M 系列） | [下载 DMG](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.1/SpokenFlow-1.0.0-beta.1-macos-arm64.dmg) | [1.0.0 Beta 1](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.1) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.1/SpokenFlow-1.0.0-beta.1-macos-arm64.dmg.sha256) |
-| **Windows 10 / 11** · x64 · .NET Framework 4.8 | [下载便携版 ZIP](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.1/SpokenFlow-0.1.0-alpha.1-windows-x64.zip) | [0.1.0 Alpha 1](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.1) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt) |
+| **macOS 13+** · Apple Silicon（M 系列） | [下载 DMG](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.2/SpokenFlow-1.0.0-beta.2-macos-arm64.dmg) | [1.0.0 Beta 2](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.2) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.2/SpokenFlow-1.0.0-beta.2-macos-arm64.dmg.sha256) |
+| **Windows 10 / 11** · x64 · .NET Framework 4.8 | [下载便携版 ZIP](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.2/SpokenFlow-0.1.0-alpha.2-windows-x64.zip) | [0.1.0 Alpha 2](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.2) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt) |
 
-两个平台均为预发布版。Mac 版仅支持 Apple Silicon，采用本地签名，未经 Apple 公证。Windows 版未签名。使用前请查看[非商业许可](LICENSE)和[兼容范围](docs/COMPATIBILITY.md)。
+两个平台均为预发布版。Mac 版仅支持 Apple Silicon，采用本地签名，未经 Apple 公证。Windows 版未签名。使用前请查看[MIT 许可证](LICENSE)和[兼容范围](docs/COMPATIBILITY.md)。
 
 ## 输入与划词
 
@@ -103,6 +104,10 @@ open artifacts/macos/SpokenFlow.app
 
 [更新记录](CHANGELOG.md) · [开发指南](docs/DEVELOPMENT.md) · [测试说明](docs/TESTING.md) · [贡献指南](CONTRIBUTING.md) · [报告问题](SUPPORT.md)
 
-## 许可与品牌
+## 开源许可
 
-SpokenFlow 采用[非商业源码可见许可](LICENSE)，允许个人非商业使用、非商业教学及研究，禁止企业内部办公、受雇工作和有偿工作等商业用途。分发须遵守对应源码和声明保留要求。名称与图标另见[品牌规则](BRANDING.md)。提交问题时请使用示例文字，勿附密钥、私人对话或完整设置。
+Windows 和 macOS 版本均采用 [MIT 许可证](LICENSE)。许可覆盖本版本的程序、源码、构建脚本、文档，以及项目自有的[图标、飞鸟标识和截图内容](BRANDING.md)。
+
+允许个人和企业使用、修改、分发、闭源集成和销售。分发副本或实质性部分时，须保留版权与许可声明。外部模型服务按各自的条款和价格提供。
+
+自 Windows 0.1.0 Alpha 2、macOS 1.0.0 Beta 2 起，发布包随附 MIT 许可证。查看历史版本时，请参阅相应标签中的许可文件。

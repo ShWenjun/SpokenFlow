@@ -1,8 +1,8 @@
 # 参与贡献 / Contributing
 
-欢迎中文或英文 Issue 与 Pull Request。请先读 [LICENSE](LICENSE)：本项目禁止商用，分发衍生版本需提供对应源码，并非 GPL 或 OSI 开源项目。
+欢迎使用中文或英文提交 Issue 与 Pull Request。项目代码、文档和自有美术素材均采用 [MIT 许可证](LICENSE)。
 
-Issues and pull requests are welcome in Chinese or English. Read the custom noncommercial [LICENSE](LICENSE) first, including corresponding-source requirements.
+Issues and pull requests are welcome in Chinese or English. The project’s code, documentation and original artwork use the [MIT License](LICENSE).
 
 ## 从小任务开始 / Start small
 
@@ -10,7 +10,7 @@ Issues and pull requests are welcome in Chinese or English. Read the custom nonc
 
 Useful first contributions include reproducible compatibility reports, synthetic tests, documentation corrections and focused fixes. Discuss large redesigns, new dependencies and application adapters before implementation.
 
-1. 在许可允许的非商业范围内 fork 或克隆项目，创建自己的工作分支。Fork/clone within permitted purposes and create a branch.
+1. Fork 或克隆项目，创建工作分支。Fork or clone the repository and create a branch.
 2. 使用固定例句验证；不要把真实聊天、密钥或账号配置加入测试。Use synthetic fixtures only.
 3. 根据平台执行构建和测试，并检查提交内容。Build, test and check for private data on the affected platform.
    - macOS (Apple Silicon) — `./macos/package.sh`
@@ -26,9 +26,9 @@ Windows UI strings are in source/Locales.json for en, zh, fr, de, ru, ko and ja.
 
 ## 提交权利 / Rights in contributions
 
-向本项目提交贡献供合并，表示你有权提供该内容，并同意将自己的贡献按本项目当时明确公布的 LICENSE 提供；你保留自己的版权。这不转让所有权，不默认允许维护者把他人的贡献改为商业授权，也不授权使用个人标识。来自雇主或其他项目的代码，必须先确认你有权这样提交。
+向项目提交贡献时，请确认你有权按 [MIT 许可证](LICENSE) 提供所提交的代码、文档和素材。你保留自己的版权。请在提交前核对雇主或第三方的权利，并列明第三方内容的来源、许可和必要声明。
 
-By intentionally submitting work for inclusion, you confirm that you may provide it under the project's then-published LICENSE. You retain your copyright. This is not an ownership assignment or automatic commercial relicensing permission, and grants no personal-mark rights. Verify employer and third-party permissions before contributing.
+By submitting a contribution for inclusion, you agree to provide it under the [MIT License](LICENSE) and confirm you have the right to do so. You retain your copyright. Check employer and third-party rights before submitting. Identify any third-party content, its source, license and required notices.
 
 若使用 AI 辅助，请说明重要生成部分并自行检查行为、来源和测试；不要提交你无法解释或没有权利提交的内容。If AI assistance is used, disclose substantial generated portions and verify behavior, provenance and tests yourself.
 

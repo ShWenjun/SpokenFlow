@@ -25,3 +25,13 @@ jobs:
       - name: Verify release checksum
         working-directory: artifacts/macos
         run: shasum -a 256 -c *.dmg.sha256
+      - name: Keep verified Apple Silicon packages from main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: macos-arm64-${{ github.sha }}
+          path: |
+            artifacts/macos/*.dmg
+            artifacts/macos/*.dmg.sha256
+          if-no-files-found: error
+          retention-days: 7

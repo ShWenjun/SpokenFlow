@@ -1,28 +1,27 @@
-# 个人标识与名称 / Personal identity and branding
+# 图标与项目素材 / Icons and project artwork
 
-此文件规定个人标识与项目名称的使用范围，不扩大代码许可允许的用途。
+## 中文
 
-This policy defines permitted use of the personal mark and project name. It does not expand the uses allowed by the code license.
+本版本中由 SpokenFlow 项目持有版权的美术素材与代码采用相同的 [MIT 许可证](LICENSE)。下列素材均在授权范围内。
 
-`assets/SpokenFlow.png`、`assets/SpokenFlow.ico` 是 SpokenFlow 的专用组合图标，以双语对话气泡为主体；其中隐嵌的条纹飞鸟与红色圆点源于作者个人标识。个人标识及组合图标的权利单独保留，不适用代码的修改授权。SpokenFlow 名称用于识别本项目，不表示已经注册商标。
+- Windows 图标和首页图像（`assets/SpokenFlow.ico`、`assets/SpokenFlow.png`）
+- macOS 图标（`macos/SpokenFlowIcon.png`）
+- 图标中使用的飞鸟及红点标识
+- 文档中的界面示例（`assets/screenshots/`）里项目自有的内容
 
-The personal bird/red-dot mark and composite icon are separately reserved to ShWenjun to the extent of applicable rights. Code modification permissions do not license these artwork modifications. No registered-trademark status is asserted for the project name.
+你可以复制、修改、重新组合、分发或销售这些素材，包括在商业产品中使用。请依 MIT 条款保留版权和许可声明。项目没有额外的图标替换或改名要求。
 
-macOS 版使用 `macos/SpokenFlowIcon.png`。请在制作改名的修改版时替换这个文件。下文中的 ICO 回退仅适用于 Windows 构建。
+使用这些素材本身不表示作者为衍生产品背书。第三方标识及系统界面元素的权利归各自权利人所有。
 
-The macOS build uses `macos/SpokenFlowIcon.png`. Replace this file when rebranding a modified build. The ICO fallback described below applies only to Windows.
+## English
 
-允许的使用 / Permitted uses
+The [MIT License](LICENSE) covers the project's own artwork in this version on the same terms as its code, including
 
-- 官方项目文档、官方程序包和准确介绍本项目的截图，可展示原样标识。Official documentation/packages and truthful project screenshots may display the unaltered mark.
-- 在代码许可允许的非商业范围内，可以保留完整官方源码镜像或 GitHub fork 中原样的标识文件，清楚注明来源；这不允许将其作为另一个项目的身份。Noncommercial source mirrors/forks may retain original files with provenance, not adopt them as another project's identity.
-- 为个人非商业测试从源码构建，可以保留原样图标。Noncommercial personal test builds may retain the original icon.
-- 无修改地分发官方版本，可保留图标，但须遵守代码许可的非商业及对应源码义务，不得暗示额外背书。Unmodified official redistribution may retain branding subject to code-license obligations and no misleading endorsement.
+- the Windows icon and README image (`assets/SpokenFlow.ico` and `assets/SpokenFlow.png`)
+- the macOS icon (`macos/SpokenFlowIcon.png`)
+- the bird and red-dot artwork used in the icons
+- the project-owned content of the interface examples in `assets/screenshots/`
 
-发布修改版程序时，请使用自己的名称和图标，明确“基于 SpokenFlow”，保留必要版权声明。构建脚本允许不提供 `assets/SpokenFlow.ico`，此时程序使用系统回退图标。仅删除或替换图标不改变代码的非商业限制。
+You may copy, modify, remix, distribute or sell these assets, including in commercial products. Retain the copyright and permission notices as required by MIT. The project imposes no additional requirement to replace icons or rename a derivative.
 
-Published modified executables must use distinct identity/icon and identify their basis in SpokenFlow. Omitting the ICO is supported by the build; the app falls back to a system icon. Rebranding does not remove the code's noncommercial conditions.
-
-其他使用、修改个人标识或暗示官方关系需取得另行许可。不得冒用作者身份。法定合理使用等权利不受本政策限制。修改版保留原样标识文件作来源记录的权限，不等于展示它为修改版品牌的权限。
-
-Other uses, artwork modification or implied affiliation require separate permission. Statutory exceptions remain unaffected. Keeping source provenance is distinct from branding a modified product.
+Reuse does not imply endorsement by the authors. Third-party marks and operating system interface elements remain subject to their respective owners' rights.

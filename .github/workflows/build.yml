@@ -18,15 +18,32 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-      - name: Check source hygiene
+      - name: Build, run offline tests, check source hygiene and package
         shell: powershell
-        run: ./scripts/check-source.ps1
-      - name: Build
+        run: ./scripts/package.ps1
+      - name: Verify license files in both Windows archives
         shell: powershell
-        run: ./build.ps1
-      - name: Offline self-tests
-        shell: powershell
-        run: ./scripts/test.ps1 -NoBuild
+        run: |
+          $version = (Get-Content -Raw VERSION).Trim()
+          $expected = (Get-FileHash LICENSE).Hash
+          foreach ($type in 'windows-x64','source') {
+              $name = "SpokenFlow-$version-$type"
+              $dir = Join-Path $env:RUNNER_TEMP $name
+              Expand-Archive -LiteralPath "artifacts/$name.zip" -DestinationPath $dir
+              $path = Join-Path $dir $name
+              if ((Get-FileHash "$path/LICENSE").Hash -ne $expected) { throw 'License mismatch' }
+              if ($type -eq 'source' -and !(Test-Path "$path/macos/build.sh")) { throw 'Missing Mac sources' }
+          }
+      - name: Keep verified Windows packages from main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: windows-x64-${{ github.sha }}
+          path: |
+            artifacts/*.zip
+            artifacts/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
       - name: Upload build evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

@@ -1,5 +1,6 @@
 <p align="center"><img src="assets/SpokenFlow.png" width="88" alt="SpokenFlow speech bubbles"></p>
 <h1 align="center">SpokenFlow</h1>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-146B52" alt="MIT License"></a></p>
 <p align="center">Translate as you type or select text. See the result in a floating window without leaving your app.</p>
 <p align="center"><a href="README.md">简体中文</a> · <strong>English</strong> · <a href="docs/COMPATIBILITY.md">Compatibility</a> · <a href="PRIVACY.md">Privacy</a> · <a href="SUPPORT.md">Support</a></p>
 
@@ -7,10 +8,10 @@
 
 | Platform | Package | Release and checksum |
 | --- | --- | --- |
-| **macOS 13+** · Apple Silicon (M series) | [Download DMG](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.1/SpokenFlow-1.0.0-beta.1-macos-arm64.dmg) | [1.0.0 Beta 1](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.1) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.1/SpokenFlow-1.0.0-beta.1-macos-arm64.dmg.sha256) |
-| **Windows 10 / 11** · x64 · .NET Framework 4.8 | [Download portable ZIP](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.1/SpokenFlow-0.1.0-alpha.1-windows-x64.zip) | [0.1.0 Alpha 1](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.1) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt) |
+| **macOS 13+** · Apple Silicon (M series) | [Download DMG](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.2/SpokenFlow-1.0.0-beta.2-macos-arm64.dmg) | [1.0.0 Beta 2](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.2) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.2/SpokenFlow-1.0.0-beta.2-macos-arm64.dmg.sha256) |
+| **Windows 10 / 11** · x64 · .NET Framework 4.8 | [Download portable ZIP](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.2/SpokenFlow-0.1.0-alpha.2-windows-x64.zip) | [0.1.0 Alpha 2](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.2) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.2/SHA256SUMS.txt) |
 
-Both builds are prereleases. The Mac app is for Apple Silicon only. It uses an ad hoc signature and has no Apple notarization. The Windows executable is unsigned. Review the [noncommercial license](LICENSE) and [compatibility notes](docs/COMPATIBILITY.md) before use.
+Both builds are prereleases. The Mac app is for Apple Silicon only. It uses an ad hoc signature and has no Apple notarization. The Windows executable is unsigned. Review the [MIT License](LICENSE) and [compatibility notes](docs/COMPATIBILITY.md) before use.
 
 ## Typing and selection
 
@@ -30,7 +31,7 @@ Choose any two of **Chinese, English, French, German, Russian, Korean and Japane
 
 The Mac interface is in Chinese. The labels below match the controls in the app.
 
-1. Download the DMG and the checksum to the same folder. Run `shasum -a 256 -c SpokenFlow-1.0.0-beta.1-macos-arm64.dmg.sha256` there. Open the verified image, drag **SpokenFlow** to Applications, eject the image and launch the installed copy. If macOS cannot verify the developer, review [Apple’s guidance](https://support.apple.com/en-us/102445) and verify that you trust the source.
+1. Download the DMG and the checksum to the same folder. Run `shasum -a 256 -c SpokenFlow-1.0.0-beta.2-macos-arm64.dmg.sha256` there. Open the verified image, drag **SpokenFlow** to Applications, eject the image and launch the installed copy. If macOS cannot verify the developer, review [Apple’s guidance](https://support.apple.com/en-us/102445) and verify that you trust the source.
 2. Click **检测兼容性** (Check compatibility). For cross-app capture, allow SpokenFlow under System Settings → Privacy & Security → Accessibility or Device Control & Data Access. Return and run the check using a nonsensitive sample. It shows character counts without calling the model.
 3. Enter the endpoint, model and key. Choose two languages and enable **输入翻译** (typing) or **划词双向翻译** (selection). Choose **自动翻译** (automatic) or **点击翻译** (click to translate), then **保存并开启** (Save and enable). Cross-app translation starts paused on each launch. The practice area works without cross-app permission.
 
@@ -105,6 +106,10 @@ open artifacts/macos/SpokenFlow.app
 
 [Changelog](CHANGELOG.md) · [Development](docs/DEVELOPMENT.md) · [Testing](docs/TESTING.md) · [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md)
 
-## License and branding
+## Open source license
 
-The [noncommercial source-available license](LICENSE) permits personal noncommercial use, noncommercial teaching and research. Commercial uses include internal business use, employment and paid work and are prohibited. Distributions must meet corresponding-source and notice requirements. See the separate [branding rules](BRANDING.md). Please use synthetic examples in issues and omit keys, private conversations and full settings.
+SpokenFlow for Windows and macOS uses the [MIT License](LICENSE). It covers the applications, source code, build scripts, documentation and the project’s own [icons, bird artwork and screenshot content](BRANDING.md) in this version.
+
+Individuals and businesses may use, modify, redistribute, integrate into proprietary products and sell copies. Include the copyright and permission notices in all copies or substantial portions. Model providers set their own terms and prices.
+
+Release packages include MIT starting with Windows 0.1.0 Alpha 2 and macOS 1.0.0 Beta 2. For a historical version, see the license in its tag.
