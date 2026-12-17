@@ -19,3 +19,8 @@ bubble-position.json
 *.key
 Thumbs.db
 Desktop.ini
+# macOS bundles and Finder metadata
+.DS_Store
+*.app/
+*.dmg
+*.dmg.sha256

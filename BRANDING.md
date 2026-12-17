@@ -8,6 +8,10 @@ This policy defines permitted use of the personal mark and project name. It does
 
 The personal bird/red-dot mark and composite icon are separately reserved to ShWenjun to the extent of applicable rights. Code modification permissions do not license these artwork modifications. No registered-trademark status is asserted for the project name.
 
+macOS 版使用 `macos/SpokenFlowIcon.png`。请在制作改名的修改版时替换这个文件。下文中的 ICO 回退仅适用于 Windows 构建。
+
+The macOS build uses `macos/SpokenFlowIcon.png`. Replace this file when rebranding a modified build. The ICO fallback described below applies only to Windows.
+
 允许的使用 / Permitted uses
 
 - 官方项目文档、官方程序包和准确介绍本项目的截图，可展示原样标识。Official documentation/packages and truthful project screenshots may display the unaltered mark.

@@ -16,7 +16,7 @@ body:
     id: environment
     attributes:
       label: Relevant versions and settings / 相关版本与设置
-      description: Include SpokenFlow, Windows and target app versions where relevant. 按需提供软件、Windows 和目标应用版本。
+      description: Include SpokenFlow, OS and target app versions where relevant. 按需提供软件、系统和目标应用版本。
   - type: textarea
     id: tried
     attributes:

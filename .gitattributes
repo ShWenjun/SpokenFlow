@@ -8,3 +8,7 @@
 *.png binary
 *.zip binary
 *.exe binary
+
+*.swift text eol=lf
+*.sh text eol=lf
+*.plist text eol=lf

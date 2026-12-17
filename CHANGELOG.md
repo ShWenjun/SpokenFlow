@@ -1,5 +1,25 @@
 # Changelog / 更新记录
 
+## macOS 1.0.0-beta.1
+
+### 中文
+
+首个 macOS 测试版。面向 Apple Silicon 和 macOS 13 及以上版本，使用 Swift 与 AppKit 构建，界面为中文。Windows 版本号和程序保持不变。
+
+- 输入和划词共用七选二的语言设置，可在自动翻译和点击翻译之间切换。输入翻译复用会话内已完成的句子。
+- 支持读取普通输入框的文字，并尝试获取 Word、Excel、PowerPoint 和「预览」的选区。读取能力因应用及文档权限而异。
+- 独立的贴边悬浮球、菜单栏控制和可改键的 `⌥⌘B` 找回。收起停止跨应用读取，展开可复制上次译文。
+- 使用钥匙串保存密钥。DMG 内应用仅作本地签名，未获 Apple 公证。[安装和权限说明](macos/README.md)
+
+### English
+
+First macOS beta for Apple Silicon running macOS 13 or later. Built with Swift and AppKit, with a Chinese interface. The Windows app and version are unchanged.
+
+- Choose two of seven languages, switch between automatic and click-to-translate, and reuse completed sentences in the current typing session.
+- Read supported fields and try selection capture in Word, Excel, PowerPoint and Preview. App versions and document protection can limit access.
+- Dock the bubble at either screen edge, use menu bar controls or recall it with a configurable `⌥⌘B`. Collapsing stops cross-app capture. Reopening lets you copy the last result.
+- Store keys in Keychain. The app in the DMG is ad hoc signed and has no Apple notarization. [Setup and permissions](README.en.md#macos)
+
 ## 0.1.0-alpha.1
 
 ### 中文

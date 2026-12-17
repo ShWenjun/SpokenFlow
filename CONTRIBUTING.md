@@ -12,15 +12,17 @@ Useful first contributions include reproducible compatibility reports, synthetic
 
 1. 在许可允许的非商业范围内 fork 或克隆项目，创建自己的工作分支。Fork/clone within permitted purposes and create a branch.
 2. 使用固定例句验证；不要把真实聊天、密钥或账号配置加入测试。Use synthetic fixtures only.
-3. 执行 `build.ps1`、`scripts/test.ps1` 和 `scripts/check-source.ps1`。Run build, offline tests and source hygiene checks.
+3. 根据平台执行构建和测试，并检查提交内容。Build, test and check for private data on the affected platform.
+   - macOS (Apple Silicon) — `./macos/package.sh`
+   - Windows — `build.ps1`, `scripts/test.ps1`, `scripts/check-source.ps1`
 4. PR 说明问题、最终行为、如何验证及未覆盖的情况。State the problem, resulting behavior, validation and gaps.
 5. 修改用户可见行为时同步更新中文和英文文档；未实测的软件标为待验证。Update both languages and distinguish unverified adapters.
 
 ## 界面翻译 / UI translations
 
-界面文案位于 source/Locales.json，包含 en、zh、fr、de、ru、ko、ja。修改译文时保留资源键、快捷键、数值和首尾空格。先运行离线自测，再切换到对应语言检查按钮、提示和较长文字。报告翻译问题时请区分界面文案与模型生成的译文。
+Windows 界面文案位于 source/Locales.json，包含 en、zh、fr、de、ru、ko、ja。修改译文时保留资源键、快捷键、数值和首尾空格。先运行离线自测，再切换到对应语言检查按钮、提示和较长文字。报告翻译问题时请区分界面文案与模型生成的译文。
 
-UI strings are in source/Locales.json for en, zh, fr, de, ru, ko and ja. Preserve resource keys, shortcuts, numbers and surrounding spaces. Run offline tests and inspect the affected language in the UI. Distinguish bundled UI wording from model-generated translations when reporting problems.
+Windows UI strings are in source/Locales.json for en, zh, fr, de, ru, ko and ja. Preserve resource keys, shortcuts, numbers and surrounding spaces. Run offline tests and inspect the affected language in the UI. Distinguish bundled UI wording from model-generated translations when reporting problems.
 
 ## 提交权利 / Rights in contributions
 
@@ -32,7 +34,7 @@ By intentionally submitting work for inclusion, you confirm that you may provide
 
 ## 兼容性报告 / Compatibility reports
 
-附上 Windows / 软件 / 输入法版本、可复现步骤、固定例句、期望范围、实际结果。只用脱敏截图，不附真实对话。读到文字不等于替换、恢复和焦点切换也通过。
+附上系统 / 软件 / 输入法版本、可复现步骤、固定例句、期望范围、实际结果。只用脱敏截图，不附真实对话。读到文字不等于替换、恢复和焦点切换也通过。
 
 Provide versions, steps, a fixed example, expected scope and observed result. Reading alone does not establish safe replacement, restoration or focus behavior.
 

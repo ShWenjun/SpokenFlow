@@ -1,65 +1,108 @@
-<p align="center"><img src="assets/SpokenFlow.png" width="112" alt="SpokenFlow 双语气泡图标"></p>
+<p align="center"><img src="assets/SpokenFlow.png" width="88" alt="SpokenFlow 双语对话气泡"></p>
+<h1 align="center">SpokenFlow</h1>
+<p align="center">在当前应用里输入或划词，直接在浮窗中查看双向译文。</p>
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="docs/COMPATIBILITY.md">兼容性</a> · <a href="PRIVACY.md">隐私</a> · <a href="SUPPORT.md">问题反馈</a></p>
 
-# SpokenFlow
+## 下载
 
-在 Windows 输入时查看自然、简洁的译文。保留现有输入法，从七种语言中选择两种，输入翻译和划词翻译自动判断方向。
+| 平台 | 安装包 | 版本与校验 |
+| --- | --- | --- |
+| **macOS 13+** · Apple Silicon（M 系列） | [下载 DMG](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.1/SpokenFlow-1.0.0-beta.1-macos-arm64.dmg) | [1.0.0 Beta 1](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.1) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/macos-v1.0.0-beta.1/SpokenFlow-1.0.0-beta.1-macos-arm64.dmg.sha256) |
+| **Windows 10 / 11** · x64 · .NET Framework 4.8 | [下载便携版 ZIP](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.1/SpokenFlow-0.1.0-alpha.1-windows-x64.zip) | [0.1.0 Alpha 1](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.1) · [SHA-256](https://github.com/ShWenjun/SpokenFlow/releases/download/v0.1.0-alpha.1/SHA256SUMS.txt) |
 
-[English](README.en.md) · [使用指南](docs/USAGE.md) · [兼容性](docs/COMPATIBILITY.md) · [参与贡献](CONTRIBUTING.md) · [问题与帮助](SUPPORT.md)
+两个平台均为预发布版。Mac 版仅支持 Apple Silicon，采用本地签名，未经 Apple 公证。Windows 版未签名。使用前请查看[非商业许可](LICENSE)和[兼容范围](docs/COMPATIBILITY.md)。
 
-0.1.0-alpha.1 是早期版本，部分兼容性未完成。项目采用禁止商用的源码可见许可，不属于 GPL 或 OSI 开源许可。
+## 输入与划词
 
-## 功能
+从**中文、英语、法语、德语、俄语、韩语、日语**中任选两种。输入和划词共用这对语言，程序根据文字判断方向。短词、人名和混合语言可能判断不准。
 
-- 支持中文、英语、法语、德语、俄语、韩语和日语。选择两种语言后，输入和划词共用设置，双向互译。
-- 文字确认进入输入框后，短暂停笔即开始流式翻译。已有译文在更新时保留，过期结果不能用于替换。
-- 浮窗支持拖动、缩放、长文滚动、透明度和背景颜色。最小化为小图标后暂停请求，展开时翻译最新内容。
-- 完整译文可用 `Ctrl+Alt+E` 替换已核对的输入范围，`Ctrl+Alt+Z` 尝试恢复原文。
-- 鼠标划词显示可复制的临时译文。标准读取失败时，可用复制选区补救，并尽量恢复剪贴板。
+| macOS · 手动模式预览原文 | macOS · 自动模式显示译文 |
+| :---: | :---: |
+| <img src="assets/screenshots/macos-manual.png" width="410" alt="手动模式预览选中的中文，点击翻译才发送"> | <img src="assets/screenshots/macos-panel.png" width="410" alt="自动模式展示英文译文，可复制"> |
 
-界面也提供这七种语言，首次启动默认英语，之后记住选择。语言列表使用各自的名称，界面语言和互译语言独立设置。短词、专有名词和混合语言可能判断不准，详见[语言设置](docs/LANGUAGES.md)。
+- **边写边译**　保留原有输入法，停笔后在浮窗查看流式结果。确认原文仍匹配后，可以用快捷键替换输入。
+- **划词翻译**　在支持的应用里选择文字即可查看或预览。能否读取、替换和恢复，取决于目标应用。暂不提供 OCR。
+- **控制请求次数**　Mac 上选择「点击翻译」，可反复修改原文，点浮窗「翻译」才会提交。输入翻译会复用当前会话中已经译过的句子。
 
-## 开始使用
+> 使用在线模型需自备 API Key。翻译时，相关文字会发送到你选择的服务，可能产生费用。默认服务是 DeepSeek，预设模型为 `deepseek-flash`，也支持兼容 OpenAI Chat Completions 的本机服务。请先了解[模型配置](docs/PROVIDERS.md)和[数据如何处理](PRIVACY.md)。
 
-需要 Windows 10/11 x64、.NET Framework 4.8，以及可用的模型服务。目前仅支持 Windows。
+## macOS
 
-1. 从[版本下载页](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.1)下载 Windows 程序包，解压并运行 `SpokenFlow.exe`，或从源码构建。
-2. 点击 Check compatibility（检测兼容性），先在练习输入框或无敏感内容的文档中检查读取范围。检测模式不调用 API。
-3. 填写服务地址、模型及对应 API Key，选择两种翻译语言，再点击 Save and enable（保存并开启）。
-4. 切换到受支持的输入框开始输入。需要划词时，在浮窗中开启划词开关。
+1. 打开 DMG，将 **SpokenFlow** 拖入「应用程序」，推出磁盘映像，从「应用程序」启动。若 macOS 无法验证开发者，请先核对下载来源和校验值，再参考 [Apple 的打开指引](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
+2. 点击「检测兼容性」。如需跨应用翻译，请在「系统设置 → 隐私与安全」的「辅助功能」或「设备控制和数据访问」中允许 SpokenFlow。返回应用再次检测，用示例文字核对可读取的字符数。检测不会调用模型。
+3. 填写服务地址、模型和密钥，选择语言，勾选输入或划词，选择自动或点击翻译，然后点「保存并开启」。每次启动默认暂停。只使用内置练习区时，无需跨应用权限。
 
-这是便携程序，没有安装器，当前未做代码签名。默认连接 DeepSeek，模型预设为 `deepseek-flash`。也可配置兼容 OpenAI Chat Completions 的服务或本机模型接口，详见[模型服务设置](docs/PROVIDERS.md)。模型可用性和费用以服务商为准。
+<details>
+<summary>查看设置与练习区截图</summary>
 
-使用在线模型需要自己的 API Key。输入范围和主动划选的文字会在翻译时发送到你设置的服务，请阅读[隐私说明](PRIVACY.md)。不要把密钥或真实聊天内容提交到 Issue。
+<p align="center"><img src="assets/screenshots/macos-settings.png" width="624" alt="SpokenFlow 设置与练习区，API Key 留空，使用示例译文"></p>
 
-## 兼容范围
+</details>
 
-程序不提供 OCR。输入法和目标软件共同决定能否读取文字，不能据此承诺所有应用可用。各软件的范围与证据见[兼容性矩阵](docs/COMPATIBILITY.md)。
+<img src="assets/screenshots/macos-bubble.png" width="40" align="left" alt="自动模式悬浮球">
+
+点「−」可收起为贴边悬浮球。收起时停止跨应用读取和自动请求，单击展开只恢复上次完成的译文。**找不到时按 `⌥⌘B`**，或用菜单栏和设置页的「找回悬浮球」。点「×」只关闭本次结果。
+
+[安装、权限与 Office 划词指南](macos/README.md) · [Mac 数据处理](PRIVACY.md#macos)
+
+## Windows
+
+1. 解压 ZIP，运行 `SpokenFlow.exe`。程序为便携版。界面支持七种语言，首次启动为英语。
+2. 选择 **Check compatibility**，在练习框或无敏感信息的文档里检查读取范围。
+3. 填写服务和语言设置，点击 **Save and enable**。划词需在浮窗中单独开启。
+4. 拖动或缩放浮窗，按需调整背景和透明度。收起时暂停请求，展开时重新读取最新输入。
+
+[Windows 使用指南](docs/USAGE.md) · [语言设置](docs/LANGUAGES.md) · [兼容性矩阵](docs/COMPATIBILITY.md#windows)
+
+## 常用快捷键
+
+| 操作 | macOS | Windows |
+| --- | --- | --- |
+| 用完整译文替换已核对的输入 | `⌥⌘E` | `Ctrl+Alt+E` |
+| 尝试恢复上次替换的原文 | `⌥⌘Z` | `Ctrl+Alt+Z` |
+| 读取当前输入 / 选区 | `⌥⌘R` / `⌥⌘S` | `Ctrl+Alt+R` 重试当前翻译 |
+| 找回悬浮球 | `⌥⌘B`，可改键 | — |
+| 开启或暂停 | 菜单栏 | `Ctrl+Alt+Space` |
+
+## 常见问题
+
+**在 Word、Excel 或「预览」里划词没反应？**
+
+Mac 上先展开悬浮球，确认已开启「划词双向翻译」。选择可复制的文字或单元格后按 `⌥⌘S`。受保护文档和扫描图片可能无法读取。Office 和「预览」中可能临时复制选区，并尝试恢复剪贴板。
+
+**Mac 更新后，权限已开仍提示授权？**
+
+确认打开的是「应用程序」里的版本。若旧签名的权限记录失效，在对应权限列表移除旧的 SpokenFlow，重新添加当前应用，再点「保存并开启」。
+
+**怎样避免误发文档？**
+
+先用检测模式确认读取范围。普通输入框可能整段读取。Mac 可关闭「输入翻译」，只开启划词并选择「点击翻译」。处理敏感内容前请暂停。
 
 ## 从源码构建
 
-在 Windows PowerShell 中进入仓库目录，运行以下命令。
+从仓库根目录运行。构建和离线自测无需 API Key。
+
+**Apple Silicon Mac** · 安装 Xcode Command Line Tools
+
+```sh
+./macos/build.sh
+open artifacts/macos/SpokenFlow.app
+# 构建并验证 DMG 和 SHA-256
+./macos/package.sh
+```
+
+**Windows** · Windows PowerShell
 
 ```powershell
 .\build.ps1
 .\scripts\test.ps1 -NoBuild
 .\artifacts\bin\SpokenFlow.exe
-```
-
-构建使用 Windows 自带的 .NET Framework C# 编译器，无需 Python、Node.js、NuGet 或 API Key。构建本身不联网。[开发指南](docs/DEVELOPMENT.md)介绍代码结构和调试方式。
-
-```powershell
-# 生成本地程序包、源码包及 SHA-256 校验值，不会上传
+# 生成便携包、源码包和 SHA-256
 .\scripts\package.ps1
 ```
 
-构建流程包含离线自测，覆盖响应解析、结果失效、选区读取、剪贴板保护和语言设置。验证范围与已知缺口见[测试说明](docs/TESTING.md)。
-
-## 参与维护
-
-欢迎提交可复现的兼容性报告、翻译问题、测试改进和范围明确的修复。较大的功能改动请先讨论。维护方向见[路线图](docs/ROADMAP.md)，提交流程见[贡献指南](CONTRIBUTING.md)。
+[更新记录](CHANGELOG.md) · [开发指南](docs/DEVELOPMENT.md) · [测试说明](docs/TESTING.md) · [贡献指南](CONTRIBUTING.md) · [报告问题](SUPPORT.md)
 
 ## 许可与品牌
 
-[LICENSE](LICENSE) 允许个人非商业、非商业教学及非商业研究使用，禁止企业内部办公、受雇工作和有偿工作等商业用途。分发修改版时，须向接收者提供对应完整源码并保留非商业限制。具体以完整许可为准。
-
-个人飞鸟标识和软件图标另按[品牌规则](BRANDING.md)保留权利。项目不隶属于 Microsoft、Tencent 或 DeepSeek，也未获得这些公司的背书。
+SpokenFlow 采用[非商业源码可见许可](LICENSE)，允许个人非商业使用、非商业教学及研究，禁止企业内部办公、受雇工作和有偿工作等商业用途。分发须遵守对应源码和声明保留要求。名称与图标另见[品牌规则](BRANDING.md)。提交问题时请使用示例文字，勿附密钥、私人对话或完整设置。
