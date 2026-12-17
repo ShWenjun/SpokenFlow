@@ -1,5 +1,17 @@
 # Changelog / 更新记录
 
+## macOS 1.0.0-beta.2 · Windows 0.1.0-alpha.2
+
+### 中文
+
+- 两个平台的项目自有代码、文档、图标、飞鸟与红点标识及截图统一采用 [MIT 许可证](LICENSE)。允许商用、修改、销售和闭源再分发。复制或分发软件及其重要部分时，请保留版权和许可声明。
+- 两个平台重新打包并随附 MIT 许可文本。历史版本保留各自随附的许可文件。
+
+### English
+
+- The [MIT License](LICENSE) now covers the project's own code, documentation, icons, bird and red-dot mark, and screenshots on both platforms. Commercial use, modification, sale and closed-source redistribution are permitted. Keep the copyright and permission notices in all copies or substantial portions.
+- Both platforms ship updated packages with the MIT license text. Earlier releases retain the license files they shipped with.
+
 ## macOS 1.0.0-beta.1
 
 ### 中文

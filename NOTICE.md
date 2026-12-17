@@ -1,13 +1,17 @@
-# Notice
+# SpokenFlow
 
-Copyright (c) 2026 ShWenjun and respective contributors.
+Copyright (c) 2026 ShWenjun and respective contributors
 
-SpokenFlow is noncommercial source-available software. See LICENSE for the terms and BRANDING.md for the separate personal-mark policy.
+[MIT License](LICENSE) · [项目素材 / Project artwork](BRANDING.md) · [第三方说明 / Third-party notices](THIRD_PARTY_NOTICES.md)
 
-SpokenFlow 为禁止商用的源码可见软件。代码、文档和个人标识的授权范围不同，详见 LICENSE 与 BRANDING.md。
+## 中文
 
-The software uses independent third-party products and APIs but is not endorsed by their owners. No DeepSeek subscription, API balance, model availability or future maintenance commitment is included.
+本版本的 Windows 和 macOS 应用、源码、构建脚本、文档、界面译文及项目自有美术素材均采用 MIT 许可证。分发副本或实质性部分时，请保留版权声明及许可声明。完整条款见随附的 LICENSE。
 
-Code, artwork and UI translations include AI-assisted material. UI translations have not received comprehensive native-speaker review. The icon incorporates ShWenjun's personal mark, governed by BRANDING.md.
+部分代码、图标和界面译文使用了 AI 辅助工具。界面译文尚未全面经过母语使用者审校。项目使用独立的第三方产品和 API，不代表这些产品的提供方。软件不含模型服务订阅或 API 额度。
 
-代码、图标和界面译文包含 AI 辅助生成内容。界面文案尚未完成母语使用者全面校对。图标包含 ShWenjun 的个人标识，适用 BRANDING.md。
+## English
+
+The Windows and macOS applications, source code, build scripts, documentation, interface translations and project-owned artwork in this version are distributed under the MIT License. Include the copyright and permission notices in all copies or substantial portions. The accompanying LICENSE contains the full terms.
+
+Code, artwork and interface translations include AI-assisted material. Interface translations have not received comprehensive native-speaker review. This project uses independent third-party products and APIs without implying endorsement. No model subscription or API credits are included.

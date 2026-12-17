@@ -4,17 +4,19 @@
 
 这是面向 Apple Silicon 的原生 Swift 与 AppKit 应用。应用界面为中文，互译支持中文、英语、法语、德语、俄语、韩语和日语。
 
+本版采用 [MIT 许可证](../LICENSE)，涵盖项目自有的代码、文档、图标、飞鸟与红点标识及截图。
+
 ## 安装 Beta 版
 
 需要 Apple Silicon（M 系列芯片）和 macOS 13 或更新版本。Intel Mac 不适用。
 
-1. 从 [macOS v1.0.0-beta.1 发布页](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.1) 将 DMG 和同名的 `.sha256` 文件下载到同一个目录。在该目录中运行以下校验命令。校验失败请停止安装。
+1. 从 [macOS v1.0.0-beta.2 发布页](https://github.com/ShWenjun/SpokenFlow/releases/tag/macos-v1.0.0-beta.2) 将 DMG 和同名的 `.sha256` 文件下载到同一个目录。在该目录中运行以下校验命令。校验失败请停止安装。
 2. 打开磁盘映像，将 SpokenFlow 拖入「应用程序」，然后推出磁盘映像。从「应用程序」启动，避免同时运行多个副本。
 3. 这个 Beta 使用本地签名，未经 Apple 公证。若系统无法验证开发者，先确认来源和校验结果。仅在信任此版本时参考 [Apple 官方说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)。
 4. 使用跨应用功能前按下方说明授权。只在「练习」区手动测试无需开启设备控制权限。
 
 ```sh
-shasum -a 256 -c SpokenFlow-1.0.0-beta.1-macos-arm64.dmg.sha256
+shasum -a 256 -c SpokenFlow-1.0.0-beta.2-macos-arm64.dmg.sha256
 ```
 
 ## 从源码构建

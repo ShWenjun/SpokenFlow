@@ -20,6 +20,12 @@ Copy-Item -LiteralPath (Join-Path $root 'assets') -Destination $runtime -Recurse
 Copy-Item -LiteralPath (Join-Path $root 'artifacts/bin/SpokenFlow.exe'),(Join-Path $root 'artifacts/bin/SpokenFlow.exe.config') -Destination $runtime
 $sourceItems = @('source','assets','scripts','docs','.github','.gitignore','.gitattributes','.editorconfig','build.ps1','SpokenFlow.exe.config','VERSION','README.md','README.en.md','LICENSE','NOTICE.md','BRANDING.md','PRIVACY.md','SECURITY.md','SUPPORT.md','CONTRIBUTING.md','CODE_OF_CONDUCT.md','GOVERNANCE.md','CHANGELOG.md','THIRD_PARTY_NOTICES.md')
 foreach ($name in $sourceItems) { Copy-Item -LiteralPath (Join-Path $root $name) -Destination $source -Recurse }
+# Include the native Mac build in source distributions, never local bundles or disk images.
+$macSource = Join-Path $source 'macos'
+$null = New-Item -ItemType Directory -Path $macSource -Force
+Get-ChildItem -LiteralPath (Join-Path $root 'macos') -File | Where-Object {
+    $_.Extension -in @('.swift','.sh') -or $_.Name -in @('Info.plist','README.md','SpokenFlowIcon.png')
+} | Copy-Item -Destination $macSource
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $archives = @()
 foreach ($folder in @($runtime,$source)) {

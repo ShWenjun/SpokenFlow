@@ -15,9 +15,12 @@ SpokenFlow uses platform APIs and the selected model service. Packages do not in
 | Java Access Bridge | 加载用户系统或 PyCharm JBR 中已有的桥接组件 / Uses an existing bridge | 不附带 JBR、JDK 或桥接 DLL / Not bundled |
 | Chat Completions 服务 / Services | 可配置模型接口，默认 DeepSeek / Configurable model endpoint, DeepSeek by default | 不附带模型或服务额度 / No model or service credits bundled |
 | GitHub Actions checkout / upload-artifact | 仓库 CI 构建工作流 / CI workflow | 运行时由 Actions 获取，不随程序包分发 / Not bundled in app |
-| 个人标识 / Personal mark | SpokenFlow 软件图标 / SpokenFlow application icon | 单独品牌条款 / Separate branding terms |
 
-API 事实和实现参考 / Primary technical references:
+项目自有的图标、飞鸟与红点图案及截图内容采用 [MIT 许可证](LICENSE)。见[素材说明](BRANDING.md)。第三方系统组件和外部服务各自适用原有条款。
+
+The [MIT License](LICENSE) covers the project's own icons, bird and red-dot artwork and screenshot content. See [artwork details](BRANDING.md). Third-party system components and external services remain under their own terms.
+
+## 接口参考 / Primary technical references
 
 - [Microsoft AccessibleObjectFromWindow](https://learn.microsoft.com/en-us/windows/win32/api/oleacc/nf-oleacc-accessibleobjectfromwindow)
 - [Microsoft UI Automation text patterns](https://learn.microsoft.com/en-us/dotnet/framework/ui-automation/ui-automation-textpattern-overview)
