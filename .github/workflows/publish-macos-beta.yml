@@ -1,12 +1,12 @@
-name: Publish macOS v1.0.0-beta.1
+name: Publish macOS v1.0.0-beta.1 on Apple Silicon
 on:
   push:
     branches: ['publish/macos-v1.0.0-beta.1']
 permissions: {}
 jobs:
   prerelease:
-    if: github.repository == 'ShWenjun/SpokenFlow' && github.ref_name == 'publish/macos-v1.0.0-beta.1' && github.event.before == '95bcdf1797c8960c8969fb33cbc026a46f09eea8'
-    runs-on: macos-15
+    if: github.repository == 'ShWenjun/SpokenFlow' && github.ref_name == 'publish/macos-v1.0.0-beta.1' && github.event.before == '33507e1e37441f59f819bda2320592e6c19967c2'
+    runs-on: macos-26
     timeout-minutes: 15
     permissions:
       contents: write
@@ -68,6 +68,10 @@ jobs:
         run: |
           set -euo pipefail
           test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$SOURCE"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            test "$(gh api repos/$GH_REPO/commits/$TAG --jq .sha)" = "$SOURCE"
+            exit 0
+          fi
           test -z "$(git ls-remote --tags https://github.com/$GH_REPO.git "refs/tags/$TAG")"
           gh release create "$TAG" "$IMAGE" "$IMAGE.sha256" --target "$SOURCE" \
             --title "SpokenFlow macOS v1.0.0-beta.1" --prerelease --latest=false \
