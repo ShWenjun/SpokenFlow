@@ -1,0 +1,90 @@
+name: Publish macOS v1.0.0-beta.1
+on:
+  push:
+    branches: ['publish/macos-v1.0.0-beta.1']
+permissions: {}
+jobs:
+  prerelease:
+    if: github.repository == 'ShWenjun/SpokenFlow' && github.ref_name == 'publish/macos-v1.0.0-beta.1' && github.event.before == '95bcdf1797c8960c8969fb33cbc026a46f09eea8'
+    runs-on: macos-15
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      SOURCE: '95bcdf1797c8960c8969fb33cbc026a46f09eea8'
+      TAG: 'macos-v1.0.0-beta.1'
+      IMAGE: 'SpokenFlow-1.0.0-beta.1-macos-arm64.dmg'
+    steps:
+      - name: Check out exactly the tested main commit
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: '95bcdf1797c8960c8969fb33cbc026a46f09eea8'
+          persist-credentials: false
+      - name: Confirm source tree and build a fresh arm64 package
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse 'HEAD^{tree}')" = '8e1b3a64d8205b39e8d38018d2a6867a51951b5e'
+          ./macos/package.sh
+          cd artifacts/macos
+          shasum -a 256 -c "$IMAGE.sha256"
+      - name: Prepare multilingual release notes
+        run: |
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          ## macOS · Apple Silicon
+          
+          首个 macOS 测试版，适用于 M 系列 Mac，最低系统版本为 macOS 13。界面为中文。Windows 用户请继续使用 [Windows v0.1.0-alpha.1](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.1)。
+          
+          - 支持七种语言任选两种进行双向翻译。自动模式在停笔或划词后翻译，点击模式可先预览原文。输入时会复用本次会话里已经译过的句子。
+          - 选区读取支持普通文本、Office 和「预览」中的可复制内容，实际可用程度取决于应用和文档权限。无 OCR。
+          - 浮窗可拖动、缩放、收起并记住位置。收起为贴边球后停止读取和自动请求，按 **⌥⌘B** 可找回。
+          
+          ### 安装
+          
+          1. 下载 DMG 和同名的 `.sha256` 校验文件。在下载目录运行下面的命令，确认结果为 OK。
+          2. 打开 DMG，把 SpokenFlow 拖到「应用程序」，推出磁盘映像，从「应用程序」打开。应用仅作本地签名，未获 Apple 公证。[Apple 打开指引](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+          3. 在「系统设置 → 隐私与安全」中为跨应用翻译允许「辅助功能」或「设备控制和数据访问」。更新后若系统仍绑定旧签名，可移除旧的 SpokenFlow 条目并重新添加当前应用。先用「检测兼容性」检查读取范围。
+          4. 配置模型、服务地址和自己的 API Key，选择语言及触发方式，点击「保存并开启」。使用在线服务会向服务商发送待翻译的文字，可能收费。
+          
+          ```sh
+          shasum -a 256 -c SpokenFlow-1.0.0-beta.1-macos-arm64.dmg.sha256
+          ```
+          
+          [详细使用指南](https://github.com/ShWenjun/SpokenFlow/blob/macos-v1.0.0-beta.1/macos/README.md) · [隐私说明](https://github.com/ShWenjun/SpokenFlow/blob/macos-v1.0.0-beta.1/PRIVACY.md#macos) · [对应完整源码](https://github.com/ShWenjun/SpokenFlow/archive/refs/tags/macos-v1.0.0-beta.1.zip)
+          
+          ### English
+          
+          The first native macOS beta requires **Apple Silicon and macOS 13 or later**. The interface is in Chinese. It supports bidirectional translation in seven languages, click or automatic mode, sentence reuse and a floating bubble. Use **⌥⌘B** to find the bubble. Office and Preview support depends on accessible, copyable text.
+          
+          Download the disk image and its SHA-256 file, verify them with the command above and drag the app to Applications. The app is ad hoc signed without Apple notarization. See [Apple’s guidance](https://support.apple.com/en-us/102445) and the [English setup guide](https://github.com/ShWenjun/SpokenFlow/blob/macos-v1.0.0-beta.1/README.en.md#macos). Cross-app access requires Accessibility permission. Supply your own Chat Completions service. Online requests send text to your provider and may incur charges.
+          
+          [Noncommercial source-available license](https://github.com/ShWenjun/SpokenFlow/blob/macos-v1.0.0-beta.1/LICENSE) · [Complete source](https://github.com/ShWenjun/SpokenFlow/archive/refs/tags/macos-v1.0.0-beta.1.zip) · [Windows download](https://github.com/ShWenjun/SpokenFlow/releases/tag/v0.1.0-alpha.1)
+          NOTES
+      - name: Publish this prerelease and verify both assets
+        working-directory: artifacts/macos
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ShWenjun/SpokenFlow
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GH_REPO/commits/main --jq .sha)" = "$SOURCE"
+          test -z "$(git ls-remote --tags https://github.com/$GH_REPO.git "refs/tags/$TAG")"
+          gh release create "$TAG" "$IMAGE" "$IMAGE.sha256" --target "$SOURCE" \
+            --title "SpokenFlow macOS v1.0.0-beta.1" --prerelease --latest=false \
+            --notes-file "$RUNNER_TEMP/notes.md"
+          gh release view "$TAG" --json url,assets,isPrerelease,isDraft
+          test "$(gh api repos/$GH_REPO/commits/$TAG --jq .sha)" = "$SOURCE"
+          mkdir -p "$RUNNER_TEMP/downloads"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/downloads"
+          cmp "$IMAGE" "$RUNNER_TEMP/downloads/$IMAGE"
+          cmp "$IMAGE.sha256" "$RUNNER_TEMP/downloads/$IMAGE.sha256"
+          shasum -a 256 "$IMAGE"
+      - name: Retire the one-use publishing branch if it is unchanged
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = 'publish/macos-v1.0.0-beta.1'
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)" == "$GITHUB_SHA" ]]; then
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/refs/heads/$GITHUB_REF_NAME"
+          fi
