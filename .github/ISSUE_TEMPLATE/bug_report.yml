@@ -15,7 +15,7 @@ body:
     id: environment
     attributes:
       label: Environment / 环境
-      description: Windows version, target app version, input method and display scaling / Windows、软件、输入法版本和缩放比例
+      description: macOS or Windows version, target app version, input method and display scaling / 系统、软件、输入法版本和缩放比例
     validations:
       required: true
   - type: input

@@ -1,0 +1,27 @@
+name: macOS build and disk image tests
+
+on:
+  push:
+    branches: [main]
+    paths: ['macos/**', '.github/workflows/macos.yml', 'LICENSE', 'NOTICE.md', 'BRANDING.md', 'THIRD_PARTY_NOTICES.md', 'PRIVACY.md']
+  pull_request:
+    paths: ['macos/**', '.github/workflows/macos.yml', 'LICENSE', 'NOTICE.md', 'BRANDING.md', 'THIRD_PARTY_NOTICES.md', 'PRIVACY.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Build, run offline tests and verify the mounted arm64 DMG
+        run: ./macos/package.sh
+      - name: Verify release checksum
+        working-directory: artifacts/macos
+        run: shasum -a 256 -c *.dmg.sha256
